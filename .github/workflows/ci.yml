@@ -205,9 +205,7 @@ jobs:
         run: npm run test:script
         env:
           npm_config_arch: ${{ matrix.arch }}
-      - if:
-          runner.os == 'Windows' && inputs.sign &&
-          secrets.AZURE_CODE_SIGNING_CLIENT_ID != ''
+      - if: runner.os == 'Windows' && inputs.sign == true
         uses: ./.github/actions/setup-windows-signing
         with:
           enabled: ${{ inputs.sign }}
@@ -322,9 +320,7 @@ jobs:
         run: npm run test:setup
         env:
           npm_config_arch: ${{ matrix.arch }}
-      - if:
-          runner.os == 'Windows' && inputs.sign &&
-          secrets.AZURE_CODE_SIGNING_CLIENT_ID != ''
+      - if: runner.os == 'Windows' && inputs.sign == true
         uses: ./.github/actions/setup-windows-signing
         with:
           enabled: ${{ inputs.sign }}
