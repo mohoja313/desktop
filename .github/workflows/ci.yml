@@ -120,11 +120,14 @@ jobs:
       - name: Configure swap space on Linux
         if: runner.os == 'Linux'
         run: |
-          sudo fallocate -l 4G /swapfile
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
           free -h
+          if [ "$(free -m | awk '/^Swap:/ {print $2}')" -lt 4096 ]; then
+            sudo fallocate -l 4G /swapfile_ci
+            sudo chmod 600 /swapfile_ci
+            sudo mkswap /swapfile_ci
+            sudo swapon /swapfile_ci
+            free -h
+          fi
       - name: Install Linux build and packaging dependencies
         if: runner.os == 'Linux'
         run: |
